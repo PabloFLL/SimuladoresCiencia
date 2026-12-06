@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Tres experiencias para entender la compresibilidad, la expansión y la baja densidad de los gases en 2.º de ESO.">
+  <title>Propiedades de los gases · Laboratorio de ciencias</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/aula.css">
+  <link rel="stylesheet" href="assets/propiedades-gases.css">
+  <script defer src="assets/propiedades-gases.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiencias">Saltar a las experiencias</a>
+  <main class="shell gas-properties">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true"></span>LABORATORIO DE CIENCIAS</a>
+      <nav class="top-actions" aria-label="Navegación">
+        <a class="back" href="leyes-gases.html">← Gases</a>
+        <a class="back" href="index.html">Menú principal</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <span class="eyebrow">Gases · 2.º de ESO</span>
+      <h1>Propiedades de los gases</h1>
+      <p>Comprime un gas, déjalo expandirse y compáralo con un líquido. Fíjate en cuánto espacio hay entre sus partículas.</p>
+    </section>
+
+    <div class="gas-choices" id="experiencias" role="group" aria-label="Experiencias">
+      <button type="button" data-experiment="compression" aria-pressed="true"><span>01</span> Compresibilidad</button>
+      <button type="button" data-experiment="expansion" aria-pressed="false"><span>02</span> Expansibilidad</button>
+      <button type="button" data-experiment="density" aria-pressed="false"><span>03</span> Baja densidad</button>
+    </div>
+
+    <section class="gas-workbench" aria-labelledby="experiment-title">
+      <div class="gas-stage">
+        <div class="gas-stage-heading"><span>VISTA DE PARTÍCULAS</span><span>Modelo esquemático</span></div>
+        <svg id="gas-scene" viewBox="0 0 520 230" role="img" aria-labelledby="scene-title scene-description">
+          <title id="scene-title">Gas en un cilindro con émbolo</title>
+          <desc id="scene-description">Las partículas se mueven por el espacio que deja libre el émbolo.</desc>
+          <g id="cylinder">
+            <rect class="chamber" x="60" y="42" width="400" height="146" rx="5"/>
+            <rect id="available-space" class="gas-fill" x="60" y="42" width="400" height="146"/>
+            <g id="piston">
+              <path d="M0 115H49" stroke="#9fbdba" stroke-width="7" stroke-linecap="round"/>
+              <rect x="-4" y="37" width="9" height="156" rx="3" fill="#f0bf9e"/>
+            </g>
+            <line id="partition" x1="260" x2="260" y1="40" y2="190" stroke="#f0bf9e" stroke-width="5" hidden/>
+            <text id="empty-label" x="360" y="121" hidden>Vacío</text>
+          </g>
+          <g id="comparison" hidden>
+            <rect class="chamber gas-fill" x="60" y="42" width="180" height="146" rx="5"/>
+            <rect class="chamber liquid-fill" x="280" y="42" width="180" height="146" rx="5"/>
+            <text x="150" y="218">Gas</text>
+            <text x="370" y="218">Líquido</text>
+          </g>
+          <g id="liquid-particles" class="liquid-particles" aria-hidden="true" hidden></g>
+          <g id="gas-particles" class="gas-particles" aria-hidden="true"></g>
+        </svg>
+        <dl class="gas-readings">
+          <div><dt id="reading-label-a">Volumen del gas</dt><dd id="reading-a">100 %</dd></div>
+          <div><dt id="reading-label-b">Partículas de gas</dt><dd id="reading-b">24</dd></div>
+        </dl>
+      </div>
+
+      <div class="gas-controls">
+        <span class="eyebrow" id="experiment-number">Experiencia 01</span>
+        <h2 id="experiment-title">Mueve el émbolo</h2>
+        <p id="prediction"><strong>Predice.</strong> Si empujas el émbolo, ¿qué pasará con el espacio entre las partículas?</p>
+        <div id="compression-control">
+          <div class="control-heading"><label for="gas-volume">Volumen</label><output id="volume-value" for="gas-volume">100 %</output></div>
+          <input type="range" id="gas-volume" min="25" max="100" step="5" value="100" aria-describedby="volume-help">
+          <div class="range-ends" id="volume-help"><span>25 % · Más comprimido</span><span>100 % · Inicial</span></div>
+        </div>
+        <button type="button" class="gas-action" id="open-partition" hidden>Retirar la separación</button>
+        <p class="gas-observe" id="observation" role="status">Comprime el gas y compara la separación entre partículas. El contador se mantiene en 24.</p>
+        <div class="gas-transport">
+          <button type="button" id="gas-play">Pausar</button>
+          <button type="button" id="gas-reset">Reiniciar experiencia</button>
+        </div>
+      </div>
+    </section>
+
+    <details class="gas-explanation" id="gas-explanation">
+      <summary>Ver la explicación</summary>
+      <p id="explanation">Un gas es <strong>compresible</strong> porque hay mucho espacio entre sus partículas. Al empujar el émbolo, se reduce ese espacio. Las partículas conservan su tamaño y la cantidad de gas sigue siendo la misma.</p>
+    </details>
+    <p><a href="jeringas.html">Comparar aire y agua en dos jeringas tapadas →</a></p>
+    <p class="model-note">Modelo cualitativo en dos dimensiones. Las partículas dibujadas tienen el mismo tamaño y representan la misma masa. Las cantidades son ilustrativas.</p>
+    <noscript><p>Activa JavaScript para utilizar los controles y ver el movimiento de las partículas.</p></noscript>
+    <footer class="footer"><span>Física y Química · Para explorar en clase</span><span>Laboratorio de ciencias</span></footer>
+  </main>
+</body>
+</html>

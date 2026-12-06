@@ -4,8 +4,9 @@ Simulaciones de Física y Química para explorar en clase.
 
 **Abrir la web:** [Laboratorio de ciencias](https://pablofll.github.io/SimuladoresCiencia/)
 
-## Gases · ocho simuladores
+## Gases · nueve simuladores
 
+- Propiedades de los gases para 2.º de ESO.
 - Boyle-Mariotte, Charles y Gay-Lussac.
 - Dalton y presiones parciales: mezcla 3D, impactos por especie, masas distintas, aire seco y retos.
 - Partículas en 2D y 3D.
@@ -31,6 +32,10 @@ Tres ventanas 3D idénticas para comparar sólido, líquido y gas, con esferas d
 [Abrir el simulador de dilución](https://pablofll.github.io/SimuladoresCiencia/dilucion.html)
 
 Añade agua con llenado animado, conserva cada trazador naranja de soluto y observa M = n/V. Compara antes y después a la misma escala. Caso inicial: 0,20 mol en 0,50 L = 0,40 M; final: 1 L = 0,20 M. Acceso desde Materia.
+
+## Aire y agua a presión
+
+Empuja dos jeringas tapadas con la misma fuerza y observa la separación entre partículas. También puedes probar con 5 mL de aire atrapado en el agua. [Abrir el simulador de jeringas](https://pablofll.github.io/SimuladoresCiencia/jeringas.html)
 
 ## Publicación
 

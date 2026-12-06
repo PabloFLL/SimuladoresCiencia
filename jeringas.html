@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compara cómo cambian el aire y el agua al empujar dos jeringas tapadas con la misma fuerza.">
+  <title>Aire y agua a presión · Laboratorio de ciencias</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/aula.css">
+  <link rel="stylesheet" href="assets/jeringas.css">
+  <script defer src="assets/density-data.js"></script>
+  <script defer src="assets/density-model.js"></script>
+  <script defer src="assets/physics-2d.js"></script>
+  <script defer src="assets/jeringas.js"></script>
+</head>
+<body>
+  <a class="skip" href="#force">Saltar al control de fuerza</a>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true"></span>LABORATORIO DE CIENCIAS</a>
+      <nav class="top-actions" aria-label="Navegación"><a class="back" href="materia.html">← Materia</a><a class="back" href="index.html">Menú principal</a></nav>
+    </header>
+    <section class="intro">
+      <span class="eyebrow">Materia · Compresibilidad</span>
+      <h1>Aire y agua a presión</h1>
+      <p>Dos jeringas tapadas contienen 20 mL cada una. Si empujas los dos émbolos con la misma fuerza, ¿cuál avanzará más?</p>
+    </section>
+    <div class="specimens">
+      <article class="sample air">
+        <header><div><span class="sample-phase">Gas</span><h2>Aire</h2></div><div class="reading"><span>Volumen</span><strong id="air-volume">20,00</strong> mL</div></header>
+        <canvas id="air-scene" width="520" height="184" role="img" aria-label="Jeringa de aire con partículas separadas y punta tapada"></canvas>
+        <p>Entre las partículas de aire queda mucho espacio. Al avanzar el émbolo, la misma cantidad de gas ocupa menos volumen.</p>
+      </article>
+      <article class="sample water">
+        <header><div><span class="sample-phase" id="water-phase">Líquido</span><h2 id="water-title">Agua</h2></div><div class="reading"><span>Volumen</span><strong id="water-volume">20,000</strong> mL</div></header>
+        <canvas id="water-scene" width="520" height="184" role="img" aria-label="Jeringa de agua con partículas muy próximas y punta tapada"></canvas>
+        <p id="water-note">Las moléculas de agua ya están muy juntas. Acercarlas más requiere mucha fuerza y el émbolo apenas avanza.</p>
+      </article>
+    </div>
+    <section class="bench" aria-label="Controles del experimento">
+      <div>
+        <div class="control-heading"><label for="force">Fuerza sobre cada émbolo</label><output id="force-value" for="force">0 N</output></div>
+        <input type="range" id="force" min="0" max="40" step="1" value="0">
+        <div class="range-ends"><span>0 N</span><span>40 N</span></div>
+      </div>
+      <div class="actions">
+        <label class="pocket"><input type="checkbox" id="pocket"> Probar con aire atrapado en el agua</label>
+        <div><button type="button" id="release">Soltar los émbolos</button> <button type="button" id="motion">Pausar partículas</button></div>
+      </div>
+    </section>
+    <p class="hint">Arrastra un émbolo hacia la derecha o ajusta la fuerza con el deslizador.</p>
+    <details class="model"><summary>Cómo interpretar el modelo</summary>
+      <p>Cada punto representa una partícula en una vista ampliada. Su tamaño y su número se conservan al comprimir cada muestra. El dibujo ilustra la separación entre partículas y las graduaciones muestran el volumen en mL.</p>
+      <p>Los émbolos tienen una sección de 2 cm². La compresión es lenta, a temperatura constante, desde una presión inicial de 101,325 kPa. El aire sigue la ley de Boyle y el agua tiene un módulo de compresibilidad de 2,2 GPa. El pequeño cambio de volumen del agua se aprecia en la lectura numérica.</p>
+    </details>
+    <noscript><p>Activa JavaScript para mover los émbolos y ver las partículas.</p></noscript>
+    <footer class="footer"><span>Física y Química · Para explorar en clase</span><span>Laboratorio de ciencias</span></footer>
+  </main>
+</body>
+</html>

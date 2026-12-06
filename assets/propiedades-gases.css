@@ -1,0 +1,85 @@
+.gas-properties .intro { margin-bottom: 24px; }
+
+.gas-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.gas-choices button { text-align: left; min-height: 46px; }
+.gas-choices button span { margin-right: 6px; font-size: 12px; }
+.gas-choices button[aria-pressed="true"], .gas-action {
+  background: #08736a;
+  border-color: #08736a;
+  color: white;
+}
+.gas-action:hover { background: #065c55; }
+
+.gas-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 33%);
+  gap: 15px;
+}
+
+.gas-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  border-radius: 19px;
+  background: var(--navy);
+  color: #f1f8f5;
+}
+
+.gas-stage-heading, .gas-readings { padding: 15px 20px; }
+.gas-stage-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: #c3d8d4;
+}
+.gas-stage-heading span:first-child { font-weight: 700; letter-spacing: .08em; }
+#gas-scene { display: block; width: 100%; max-height: 330px; }
+#gas-scene text { fill: #e1eeea; font-size: 19px; font-weight: 600; text-anchor: middle; }
+#gas-scene .chamber { fill: #10252d; stroke: #a0bfbc; stroke-width: 2; }
+#gas-scene .gas-fill { fill: #234a4d; }
+#gas-scene .liquid-fill { fill: #1c3e50; }
+.gas-particles { fill: #9ae6be; }
+.liquid-particles { fill: #9bd6ee; }
+
+.gas-readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  border-top: 1px solid #38585c;
+  margin: 0;
+}
+.gas-readings dt { font-size: 13px; color: #c3d8d4; }
+.gas-readings dd { margin: 2px 0 0; font-size: 23px; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+.gas-controls, .gas-explanation { background: white; border: 1px solid var(--line); border-radius: 19px; }
+.gas-controls { display: flex; flex-direction: column; align-items: flex-start; padding: 22px; }
+.gas-controls h2 { margin: 5px 0 0; line-height: 1.2; }
+.gas-controls p { margin: 12px 0 15px; font-size: 15px; }
+#compression-control { width: 100%; }
+.gas-controls .gas-observe { padding: 11px 13px; background: #eaf3ee; border-radius: 10px; color: var(--ink); }
+.gas-transport { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.gas-transport button { font-size: 13px; }
+.gas-explanation { padding: 14px 20px; margin-top: 15px; }
+.gas-explanation summary { cursor: pointer; font-weight: 650; }
+.gas-explanation summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.gas-explanation p { max-width: 72ch; margin: 9px 0 2px; }
+
+@media (max-width: 740px) {
+  .gas-workbench { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .gas-choices { gap: 5px; }
+  .gas-choices button { padding: 7px 3px; font-size: 12px; text-align: center; }
+  .gas-choices button span { display: block; margin: 0; }
+  .gas-stage-heading, .gas-readings { padding: 11px 14px; }
+}
